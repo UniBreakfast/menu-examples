@@ -1,0 +1,85 @@
+body {
+  margin: 0;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  gap: 20px;
+}
+
+header {
+  padding: 20px;
+  background: #ddd;
+  display: grid;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+
+  nav {
+    >ul {
+      display: flex;
+      justify-content: center;
+    }
+  }
+}
+
+.popovers>[popover] {
+  min-width: 60%;
+  columns: 3;
+  padding: 40px;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  >div {
+    break-inside: avoid;
+    margin-bottom: 40px;
+
+    h2 {
+      margin-top: 0;
+    }
+  }
+
+  button[popovertarget] {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+
+
+}
+
+main {
+  display: flex;
+
+  aside {
+    background: #ccc;
+    width: 250px;
+    flex-shrink: 0;
+    padding: 30px;
+    box-sizing: border-box;
+
+    .accordion {
+      position: sticky;
+      top: 130px;
+
+      >details {
+        margin-bottom: 20px;
+
+        ul {
+          margin-block: 10px 30px;
+          display: grid;
+          gap: 10px;
+        }
+      }
+    }
+  }
+
+  .container {
+    flex-grow: 1;
+    padding: 30px;
+  }
+}
